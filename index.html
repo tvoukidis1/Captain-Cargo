@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Captain Cargo</title>
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#0e2438" />
+  <link rel="icon" href="icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">
+      <span class="brand-icon">&#9875;</span>
+      <span class="brand-name">Captain Cargo</span>
+    </div>
+    <nav class="tabs">
+      <button class="tab-btn active" data-tab="vessels">Vessels</button>
+      <button class="tab-btn" data-tab="ship-dashboard">Ship Dashboard</button>
+      <button class="tab-btn" data-tab="map-quick">Map</button>
+      <button class="tab-btn" data-tab="offer">Charter Offer</button>
+      <button class="tab-btn" data-tab="settings">Settings</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="vessels" class="tab-panel active"></section>
+    <section id="ship-dashboard" class="tab-panel"></section>
+    <section id="map-quick" class="tab-panel"></section>
+    <section id="offer" class="tab-panel"></section>
+    <section id="settings" class="tab-panel"></section>
+    <section id="wizard" class="tab-panel"></section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/settings.js"></script>
+  <script src="js/ports.js"></script>
+  <script src="js/seca.js"></script>
+  <script src="js/hra.js"></script>
+  <script src="js/voyage-calc.js"></script>
+  <script src="js/vessel-classes.js"></script>
+  <script src="js/aisstream.js"></script>
+  <script src="js/vessels.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/wizard.js"></script>
+  <script src="js/ship-dashboard.js"></script>
+  <script src="js/offer.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    // Registers the service worker for offline/installable use. Only works when served over
+    // http(s) (localhost or a real host) — service workers aren't available on a plain file://
+    // page, so a raw double-clicked index.html still runs fine, just without install/offline.
+    if ("serviceWorker" in navigator && location.protocol !== "file:") {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("service-worker.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
